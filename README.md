@@ -236,64 +236,68 @@ Full derivations, tensor shapes and worked examples are in the notebooks.
 
 ## Repository Structure
 
+**Files in the GitHub repository**
+
 ```
 .
-├── 4084551_HemantThapa_LLM_Transformer_Project.ipynb   (Chapters 1 to 3)
-├── ch4_tinygpt_training.ipynb                          (Chapter 4)
-├── ch5_fine_tune_evaluating_and_benchmarking.ipynb     (Chapter 5)
-├── ch5_story_agent.ipynb                               (Chapter 6)
-├── ch6_rag.ipynb                                       (Chapter 7)
-├── tinygpt_best.pt
-├── ch4_tinygpt_best.pt
-├── tinygpt_qwen_best.pt
-├── experiment_results.csv
-├── decoding_comparison.csv
-├── ch4_scores.csv
-├── ch4_comparison.csv
-├── ch4_results.png
+├── LICENSE
+├── README.md
+├── requirements.txt                                        (add this file)
+├── ch1_vectors_&_matrices.ipynb
+├── ch2_calculas_and_backward_propogation.ipynb
+├── ch3_model_training_evaluation_and_exp.ipynb
+├── ch4_tinygpt_training.ipynb
+├── ch5_fine_tune_evaluting_and_benchmarking_qwen3.ipynb
+├── ch6_story_agent.ipynb
+└── ch7_rag.ipynb
+```
+
+| Notebook | Chapter | Description |
+|---|---|---|
+| `ch1_vectors_&_matrices.ipynb` | 1 | Vectors, matrices and the linear algebra behind attention |
+| `ch2_calculas_and_backward_propogation.ipynb` | 2 | Calculus, gradients and backpropagation |
+| `ch3_model_training_evaluation_and_exp.ipynb` | 3 | Training, validation, perplexity, decoding and hyperparameter experiments |
+| `ch4_tinygpt_training.ipynb` | 4 | Larger TinyGPT trained on Qwen-generated stories, comparison, attention plots |
+| `ch5_fine_tune_evaluting_and_benchmarking_qwen3.ipynb` | 5 | LoRA fine-tuning, language-model and classification evaluation, decoding and reasoning benchmarks, voice assistant |
+| `ch6_story_agent.ipynb` | 6 | Story agent with search, write, score and chat tools |
+| `ch7_rag.ipynb` | 7 | Story RAG chatbot and website RAG chatbot |
+
+**Folders and data you need to add**
+
+The notebooks read from folders that are not stored in the repository (the model is about 1.5 GB, and the data and weights are produced by earlier chapters). Create them next to the notebooks:
+
+```
+.
+├── models/
+│   └── Qwen3-0.6B/                    (downloaded once, see Installation)
 ├── data/
-│   ├── ch4_qwen_stories.json
-│   ├── qwen_stories.json
-│   └── vector_store_qwen.pt          (created on first run of Chapter 7)
-├── outputs/                          (Chapter 5 results)
+│   ├── qwen_stories.json              (story collection used by Chapters 5 to 7)
+│   └── vector_store_qwen.pt           (created automatically by Chapter 7)
+├── outputs/                           (created automatically by Chapter 5)
 │   ├── adapter/
 │   ├── merged_model/
 │   ├── best_trainable.pt
-│   ├── train_steps.csv
-│   ├── train_epochs.csv
-│   ├── lm_scores.csv
-│   ├── place_scores.csv
-│   ├── coherence_scores.csv
-│   ├── decoding.csv
-│   ├── reasoning_summary.csv
+│   ├── lm_scores.csv, place_scores.csv, coherence_scores.csv
+│   ├── decoding.csv, reasoning_summary.csv
 │   ├── report.md
 │   └── *.png
-├── requirements.txt
-├── .gitignore
-└── README.md
+└── tinygpt_qwen_best.pt               (TinyGPT weights saved by Chapter 4, used by Chapter 6)
 ```
 
-| File | Description |
-|---|---|
-| `4084551_HemantThapa_LLM_Transformer_Project.ipynb` | Theory, math, code, training and experiments (Chapters 1 to 3) |
-| `ch4_tinygpt_training.ipynb` | Chapter 4: larger TinyGPT, Qwen-generated data, comparison, attention plots |
-| `ch5_fine_tune_evaluating_and_benchmarking.ipynb` | Chapter 5: LoRA fine-tuning, language-model and classification evaluation, decoding and reasoning benchmarks, voice assistant |
-| `ch5_story_agent.ipynb` | Chapter 6: story agent with search, write, score and chat tools |
-| `ch6_rag.ipynb` | Chapter 7: story RAG chatbot and website RAG chatbot |
-| `tinygpt_best.pt` | Chapter 3 best model weights (lowest validation loss) |
-| `ch4_tinygpt_best.pt` | Chapter 4 best model weights (lowest validation loss) |
-| `tinygpt_qwen_best.pt` | TinyGPT weights trained on `qwen_stories.json`, used as the writer in Chapter 6 |
-| `experiment_results.csv` | Hyperparameter experiment results |
-| `decoding_comparison.csv` | Decoding strategy comparison |
-| `ch4_scores.csv` | Train, validation and test loss, accuracy and perplexity |
-| `ch4_comparison.csv` | TinyGPT and Qwen3-0.6B continuations of the same prompts |
-| `ch4_results.png` | Chapter 4 training curves and accuracy plot |
-| `data/ch4_qwen_stories.json` | Stories generated locally by Qwen3-0.6B (Chapter 4) |
-| `data/qwen_stories.json` | Story collection used by Chapters 5 to 7 |
-| `data/vector_store_qwen.pt` | Cached chunk embeddings for the story RAG chatbot |
-| `outputs/` | Chapter 5 adapter, merged model, metric tables, plots and `report.md` |
-| `requirements.txt` | Python dependencies |
-| `.gitignore` | Excludes the large `models/` folder |
+| Folder or file | Needed by | How to get it |
+|---|---|---|
+| `models/Qwen3-0.6B/` | Chapters 4 to 7 | Download with `snapshot_download` (see Installation). Do not commit it |
+| `data/qwen_stories.json` | Chapters 5 to 7 | Generated by the story-generation step in Chapter 4; save or copy it to this path |
+| `tinygpt_qwen_best.pt` | Chapter 6 | Saved by the Chapter 4 training run in the project root |
+| `data/vector_store_qwen.pt` | Chapter 7 | Built automatically on the first run, then reused |
+| `outputs/` | Chapter 5 | Created automatically by `ModelHandler`; holds the adapter, checkpoints, tables and figures |
+
+Chapter 4 may also save `ch4_tinygpt_best.pt`, `ch4_scores.csv`, `ch4_comparison.csv` and `ch4_results.png`, and Chapter 3 saves `tinygpt_best.pt`, `experiment_results.csv` and `decoding_comparison.csv`. These are small and can be committed if you want others to skip retraining. Keep `models/` out of Git by adding it to `.gitignore`:
+
+```
+models/
+outputs/merged_model/
+```
 
 ---
 
@@ -687,8 +691,8 @@ Printing the chunks for the Yahoo page shows why retrieval works for the first e
 ## Installation
 
 ```bash
-git clone https://github.com/<your-username>/<your-repo-name>.git
-cd <your-repo-name>
+git clone https://github.com/analyticswithharry/llm-from-scratch-University-of-east-london.git
+cd llm-from-scratch-University-of-east-london
 
 python -m venv venv
 # Windows:     venv\Scripts\activate
@@ -726,6 +730,16 @@ snapshot_download(repo_id="Qwen/Qwen3-0.6B", local_dir="models/Qwen3-0.6B")
 ```
 
 The model is public, so no Hugging Face token is needed. Never commit a token to this repository.
+
+After downloading the model, create the remaining folders and add the data (see [Repository Structure](#repository-structure)):
+
+```bash
+mkdir -p data outputs
+# place qwen_stories.json in data/
+# place tinygpt_qwen_best.pt in the project root (saved by Chapter 4)
+```
+
+Run the notebooks in order: Chapter 4 produces the stories and TinyGPT weights that Chapters 5 to 7 read.
 
 Chapter 7 also needs a browser for Playwright. Install it once with:
 
