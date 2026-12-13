@@ -195,7 +195,7 @@ $$
 **Training objective**
 
 $$
-\mathcal{L} = -\frac{1}{N} \sum_{t=1}^{N} \log p\big(x_t \mid x_{<t}\big)
+\mathcal{L} = -\frac{1}{N} \sum_{t=1}^{N} \log p\left(x_t \mid x_1, \ldots, x_{t-1}\right)
 $$
 
 $$
