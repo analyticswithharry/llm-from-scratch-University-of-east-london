@@ -1,0 +1,13 @@
+numpy
+pandas
+matplotlib
+scikit-learn
+torch
+transformers
+peft
+huggingface_hub
+gtts
+gradio
+playwright
+beautifulsoup4
+jupyterlab
